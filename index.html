@@ -3,46 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>To3Movies - Xem phim Romeo And Juliet Full HD</title>
-
-  <!-- Tailwind CSS CDN -->
+  <title>To3Movies - Xem phim Romeo And Juliet (Full HD)</title>
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Font: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              bg: '#0a0a0c',
-              surface: '#141418',
-              card: '#1a1a20',
-              accent: '#e11d48',
-              accentHover: '#f43f5e',
-            }
-          }
-        }
-      }
-    };
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
+    * {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    }
     body {
       background-color: #0a0a0c;
       color: #f4f4f5;
-      font-family: 'Inter', sans-serif;
       overflow-x: hidden;
     }
-
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -55,20 +29,8 @@
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #3f3f46;
+      background: #e11d48;
     }
-
-    .hero-vignette-bottom {
-      background: linear-gradient(to top, #0a0a0c 8%, rgba(10, 10, 12, 0.85) 35%, rgba(10, 10, 12, 0.35) 65%, rgba(10, 10, 12, 0.55) 100%);
-    }
-    .hero-vignette-left {
-      background: linear-gradient(to right, rgba(10, 10, 12, 0.92) 0%, rgba(10, 10, 12, 0.55) 45%, rgba(10, 10, 12, 0.15) 100%);
-    }
-
-    .vn-badge-glow {
-      box-shadow: 0 0 22px rgba(225, 29, 72, 0.25), inset 0 0 12px rgba(225, 29, 72, 0.12);
-    }
-
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
@@ -76,139 +38,91 @@
     .animate-fade-in {
       animation: fadeIn 0.28s ease-out forwards;
     }
+    #lights-off-backdrop {
+      transition: opacity 0.3s ease;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#0a0a0c] text-zinc-100 selection:bg-rose-600 selection:text-white">
 
+  <!-- Lớp phủ tắt đèn (chỉ hiện khi bấm nút bóng đèn ở trang xem phim) -->
+  <div id="lights-off-backdrop" onclick="toggleLights()" class="hidden fixed inset-0 bg-black/90 z-30 cursor-pointer"></div>
+
   <!-- ==================== TOP NAVIGATION BAR ==================== -->
-  <header class="sticky top-0 z-40 w-full bg-[#0a0a0c]/90 backdrop-blur-md border-b border-white/5">
+  <header class="sticky top-0 z-40 bg-[#0a0a0c]/95 backdrop-blur-md border-b border-white/5">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
 
-      <!-- Left: Brand Logo + Primary Navigation -->
-      <div class="flex items-center gap-6 lg:gap-8">
-        <button
-          type="button"
-          onclick="navigateTo('search')"
-          class="flex items-center gap-2.5 group focus:outline-none shrink-0"
-          title="Về trang tìm kiếm To3Movies"
-        >
-          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-rose-600 to-red-700 flex items-center justify-center shadow-lg shadow-rose-600/30 group-hover:scale-105 transition-transform">
+      <!-- Left: Logo + Nav Links -->
+      <div class="flex items-center gap-6 lg:gap-8 min-w-0">
+        <!-- Brand Logo -->
+        <button type="button" onclick="navigateTo('search')" class="flex items-center gap-2 shrink-0 group focus:outline-none">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-rose-500 to-red-700 flex items-center justify-center shadow-lg shadow-rose-600/30 group-hover:scale-105 transition-transform">
             <span class="text-white font-black text-base tracking-tighter">T3</span>
           </div>
-          <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
-            To3<span class="text-rose-500">Movies</span>
+          <span class="text-xl font-black tracking-tight text-white">
+            TO3<span class="text-rose-500">MOVIES</span>
           </span>
         </button>
 
-        <!-- Primary Navigation Links (Desktop) -->
-        <nav class="hidden xl:flex items-center gap-5 text-sm font-medium text-zinc-300">
-          <!-- Thể loại Dropdown -->
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-zinc-300">
           <div class="relative group">
-            <button type="button" class="flex items-center gap-1 py-2 hover:text-white transition-colors">
+            <button type="button" class="flex items-center gap-1 hover:text-white transition-colors py-2">
               <span>Thể loại</span>
-              <svg class="w-3.5 h-3.5 text-zinc-400 group-hover:text-white transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-              </svg>
+              <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
             </button>
-            <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute top-full left-0 pt-2 w-64 z-50">
-              <div class="bg-[#16161c] border border-white/10 rounded-xl p-3 shadow-2xl grid grid-cols-2 gap-1.5 text-xs">
-                <button type="button" onclick="quickFilter('Tình Cảm')" class="text-left px-2.5 py-2 rounded-lg hover:bg-white/10 hover:text-rose-400 transition-colors">Tình Cảm</button>
-                <button type="button" onclick="quickFilter('Chính Kịch')" class="text-left px-2.5 py-2 rounded-lg hover:bg-white/10 hover:text-rose-400 transition-colors">Chính Kịch</button>
-                <button type="button" onclick="quickFilter('Học Đường')" class="text-left px-2.5 py-2 rounded-lg hover:bg-white/10 hover:text-rose-400 transition-colors">Học Đường</button>
-                <button type="button" onclick="quickFilter('Hành Động')" class="text-left px-2.5 py-2 rounded-lg hover:bg-white/10 hover:text-rose-400 transition-colors">Hành Động</button>
-                <button type="button" onclick="quickFilter('Kinh Dị')" class="text-left px-2.5 py-2 rounded-lg hover:bg-white/10 hover:text-rose-400 transition-colors">Kinh Dị</button>
-                <button type="button" onclick="quickFilter('Hài Hước')" class="text-left px-2.5 py-2 rounded-lg hover:bg-white/10 hover:text-rose-400 transition-colors">Hài Hước</button>
-              </div>
+            <div class="hidden group-hover:grid grid-cols-2 gap-1 absolute left-0 top-full w-64 p-2 rounded-xl bg-[#16161c] border border-white/10 shadow-2xl">
+              <button type="button" onclick="navigateTo('search')" class="text-left px-3 py-2 rounded-lg hover:bg-white/10 text-xs text-zinc-200">Tình Cảm</button>
+              <button type="button" onclick="navigateTo('search')" class="text-left px-3 py-2 rounded-lg hover:bg-white/10 text-xs text-zinc-200">Chính Kịch</button>
+              <button type="button" onclick="navigateTo('search')" class="text-left px-3 py-2 rounded-lg hover:bg-white/10 text-xs text-zinc-200">Học Đường</button>
+              <button type="button" onclick="navigateTo('search')" class="text-left px-3 py-2 rounded-lg hover:bg-white/10 text-xs text-zinc-200">Phim Chiếu Rạp</button>
             </div>
           </div>
-
           <button type="button" onclick="navigateTo('search')" class="hover:text-white transition-colors">Song Ngữ</button>
-          <button type="button" onclick="navigateTo('search')" class="hover:text-white transition-colors">Phim lẻ</button>
+          <button type="button" onclick="navigateTo('detail')" class="hover:text-white transition-colors">Phim lẻ</button>
           <button type="button" onclick="navigateTo('search')" class="hover:text-white transition-colors">Phim bộ</button>
-
-          <!-- Quốc gia Dropdown -->
-          <div class="relative group">
-            <button type="button" class="flex items-center gap-1 py-2 hover:text-white transition-colors">
-              <span>Quốc gia</span>
-              <svg class="w-3.5 h-3.5 text-zinc-400 group-hover:text-white transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
-            <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute top-full left-0 pt-2 w-48 z-50">
-              <div class="bg-[#16161c] border border-white/10 rounded-xl p-2 shadow-2xl flex flex-col gap-1 text-xs">
-                <button type="button" onclick="quickFilter('Việt Nam')" class="text-left px-3 py-2 rounded-lg hover:bg-white/10 hover:text-rose-400 transition-colors">Việt Nam</button>
-                <button type="button" onclick="quickFilter('Âu Mỹ')" class="text-left px-3 py-2 rounded-lg hover:bg-white/10 hover:text-rose-400 transition-colors">Âu Mỹ</button>
-                <button type="button" onclick="quickFilter('Hàn Quốc')" class="text-left px-3 py-2 rounded-lg hover:bg-white/10 hover:text-rose-400 transition-colors">Hàn Quốc</button>
-                <button type="button" onclick="quickFilter('Nhật Bản')" class="text-left px-3 py-2 rounded-lg hover:bg-white/10 hover:text-rose-400 transition-colors">Nhật Bản</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Khám phá Dropdown -->
-          <div class="relative group">
-            <button type="button" class="flex items-center gap-1 py-2 hover:text-white transition-colors">
-              <span>Khám phá</span>
-              <svg class="w-3.5 h-3.5 text-zinc-400 group-hover:text-white transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
-            <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute top-full left-0 pt-2 w-48 z-50">
-              <div class="bg-[#16161c] border border-white/10 rounded-xl p-2 shadow-2xl flex flex-col gap-1 text-xs">
-                <button type="button" onclick="navigateTo('detail')" class="text-left px-3 py-2 rounded-lg hover:bg-white/10 hover:text-rose-400 transition-colors">Phim chiếu rạp hot</button>
-                <button type="button" onclick="navigateTo('search')" class="text-left px-3 py-2 rounded-lg hover:bg-white/10 hover:text-rose-400 transition-colors">Bảng xếp hạng</button>
-              </div>
-            </div>
-          </div>
+          <button type="button" onclick="navigateTo('search')" class="flex items-center gap-1 hover:text-white transition-colors">
+            <span>Quốc gia</span>
+            <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <button type="button" onclick="navigateTo('watch', false)" class="hover:text-rose-400 transition-colors">Khám phá</button>
         </nav>
       </div>
 
-      <!-- Right: Search Input + Quick Switch + Member Button -->
-      <div class="flex items-center gap-2.5 sm:gap-3 flex-1 sm:flex-initial justify-end">
-        <form onsubmit="handleSearchSubmit(event)" class="relative flex-1 sm:flex-initial sm:w-56 md:w-64 lg:w-72">
-          <svg class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+      <!-- Right: Search + Quick Switch + Image Upload + Member -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Search Form -->
+        <form onsubmit="handleSearch(event)" class="hidden sm:flex items-center bg-[#16161c] border border-white/10 rounded-full px-3.5 py-1.5 w-48 md:w-64 focus-within:border-rose-500/70 transition-colors">
+          <svg class="w-4 h-4 text-zinc-400 shrink-0 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
           <input
-            id="header-search-input"
+            id="nav-search-input"
             type="text"
             value="Romeo And Juliet"
             placeholder="Tìm kiếm..."
-            class="w-full bg-white/5 hover:bg-white/10 focus:bg-white/10 text-sm text-zinc-100 placeholder-zinc-400 pl-9 pr-9 py-2 rounded-lg border border-white/10 focus:border-rose-500/60 focus:outline-none transition-colors"
+            class="bg-transparent text-xs sm:text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none w-full"
           />
-          <button
-            type="button"
-            onclick="triggerVoiceSearch()"
-            class="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white p-1 transition-colors"
-            title="Tìm kiếm bằng giọng nói"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
-            </svg>
-          </button>
         </form>
 
-        <!-- Quick Switch View Pill -->
+        <!-- Quick View Switcher -->
         <button
           type="button"
-          id="quick-switch-btn"
-          onclick="toggleView()"
-          class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-xs font-medium text-zinc-300 hover:text-white transition-colors shrink-0"
-          title="Chuyển nhanh giữa Trang tìm kiếm và Chi tiết phim"
+          onclick="toggleQuickSwitch()"
+          class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-zinc-200 transition-colors"
+          title="Chuyển nhanh trang"
         >
-          <svg class="w-3.5 h-3.5 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
-          </svg>
           <span id="quick-switch-label">Chi tiết phim</span>
         </button>
 
-        <!-- Upload Custom Covers Button -->
+        <!-- Custom Image Upload Button -->
         <button
           type="button"
           onclick="openImageModal()"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-medium text-zinc-200 hover:text-white transition-colors shrink-0"
-          title="Đổi ảnh bìa trực tiếp"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-zinc-200 transition-colors"
+          title="Chèn ảnh bìa từ máy tính"
         >
-          <svg class="w-4 h-4 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-3.5 h-3.5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
           <span class="hidden sm:inline">Chèn ảnh</span>
@@ -218,201 +132,165 @@
         <button
           type="button"
           onclick="openMemberModal()"
-          class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold shadow-lg shadow-rose-600/25 transition-all shrink-0"
+          class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-rose-600/25 transition-colors shrink-0"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
           </svg>
-          <span class="hidden sm:inline">Thành viên</span>
+          <span>Thành viên</span>
         </button>
-
-        <!-- Mobile Menu Button -->
-        <button
-          type="button"
-          onclick="toggleMobileMenu()"
-          class="xl:hidden p-2 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white transition-colors"
-          aria-label="Mở menu"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden xl:hidden border-t border-white/10 bg-[#101014] px-4 py-3 space-y-2 text-sm">
-      <div class="grid grid-cols-2 gap-2">
-        <button type="button" onclick="navigateTo('search'); toggleMobileMenu();" class="text-left px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-200">Tìm kiếm phim</button>
-        <button type="button" onclick="navigateTo('detail'); toggleMobileMenu();" class="text-left px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-200">Chi tiết phim</button>
-        <button type="button" onclick="quickFilter('Tình Cảm'); toggleMobileMenu();" class="text-left px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-200">Thể loại</button>
-        <button type="button" onclick="quickFilter('Việt Nam'); toggleMobileMenu();" class="text-left px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-200">Quốc gia</button>
       </div>
     </div>
   </header>
 
-  <!-- ==================== MAIN CONTENT AREA ==================== -->
-  <main class="flex-1 w-full">
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1">
 
     <!-- ============================================================
-         VIEW 1: OUTSIDE SEARCH RESULTS PAGE (DEFAULT VIEW)
+         VIEW 1: SEARCH RESULTS PAGE (TRANG BÌA NGOÀI MẶC ĐỊNH)
          ============================================================ -->
-    <section id="view-search" class="animate-fade-in max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20 min-h-[68vh]">
-      <!-- Search Query Title -->
+    <section id="view-search" class="animate-fade-in max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+      <!-- Search Heading -->
       <div class="flex items-center gap-3 mb-5">
         <svg class="w-6 h-6 text-zinc-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h10m-10 6h6m10-2l-2.5-2.5m0 0a3.5 3.5 0 10-4.95-4.95 3.5 3.5 0 004.95 4.95z" />
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
-        <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
-          Kết quả tìm kiếm "<span id="search-query-display">Romeo And Juliet</span>"
+        <h1 class="text-xl sm:text-2xl font-bold text-white">
+          Kết quả tìm kiếm "<span id="search-query-text">Romeo And Juliet</span>"
         </h1>
       </div>
 
-      <!-- Category Tabs: Phim | Diễn viên | Đạo diễn -->
+      <!-- Search Tabs -->
       <div class="flex items-center gap-6 border-b border-white/10 pb-3 mb-5 text-sm font-semibold">
-        <button
-          type="button"
-          id="tab-phim"
-          onclick="switchSearchTab('phim')"
-          class="text-rose-500 border-b-2 border-rose-500 pb-3 -mb-[13px] transition-colors"
-        >
+        <button type="button" id="tab-movies" onclick="switchSearchTab('movies')" class="text-rose-500 border-b-2 border-rose-500 pb-3 -mb-[13px] transition-colors">
           Phim
         </button>
-        <button
-          type="button"
-          id="tab-dienvien"
-          onclick="switchSearchTab('dienvien')"
-          class="text-zinc-400 hover:text-zinc-200 pb-3 -mb-[13px] border-b-2 border-transparent transition-colors"
-        >
+        <button type="button" id="tab-actors" onclick="switchSearchTab('actors')" class="text-zinc-400 hover:text-white pb-3 -mb-[13px] transition-colors">
           Diễn viên
         </button>
-        <button
-          type="button"
-          id="tab-daodien"
-          onclick="switchSearchTab('daodien')"
-          class="text-zinc-400 hover:text-zinc-200 pb-3 -mb-[13px] border-b-2 border-transparent transition-colors"
-        >
+        <button type="button" id="tab-directors" onclick="switchSearchTab('directors')" class="text-zinc-400 hover:text-white pb-3 -mb-[13px] transition-colors">
           Đạo diễn
         </button>
       </div>
 
-      <!-- Filter Button Row -->
+      <!-- Filter Toggle Button -->
       <div class="mb-6">
         <button
           type="button"
-          onclick="toggleFilterBar()"
-          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-medium text-zinc-200 transition-colors"
+          onclick="toggleFilterPanel()"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#141418] hover:bg-[#1c1c22] border border-white/10 text-xs sm:text-sm font-medium text-zinc-200 transition-colors"
         >
-          <svg class="w-4 h-4 text-zinc-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
           </svg>
           <span>Bộ lọc</span>
         </button>
 
-        <!-- Expandable Filter Options -->
-        <div id="filter-bar" class="hidden mt-3 p-4 rounded-xl bg-[#141418] border border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+        <!-- Collapsible Filter Panel -->
+        <div id="filter-panel" class="hidden mt-3 p-4 rounded-xl bg-[#141418] border border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div>
-            <label class="block text-zinc-400 mb-1.5">Thể loại</label>
-            <select onchange="showToast('Đã áp dụng bộ lọc thể loại')" class="w-full bg-[#1d1d24] border border-white/10 rounded-lg px-3 py-2 text-zinc-100 focus:outline-none focus:border-rose-500">
+            <label class="block text-[11px] text-zinc-400 mb-1">Thể loại</label>
+            <select class="w-full bg-[#0c0c10] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-rose-500">
               <option>Tất cả thể loại</option>
-              <option selected>Tình Cảm</option>
-              <option>Chính Kịch</option>
+              <option selected>Tình Cảm / Chính Kịch</option>
               <option>Học Đường</option>
             </select>
           </div>
           <div>
-            <label class="block text-zinc-400 mb-1.5">Quốc gia</label>
-            <select onchange="showToast('Đã áp dụng bộ lọc quốc gia')" class="w-full bg-[#1d1d24] border border-white/10 rounded-lg px-3 py-2 text-zinc-100 focus:outline-none focus:border-rose-500">
-              <option>Tất cả quốc gia</option>
+            <label class="block text-[11px] text-zinc-400 mb-1">Quốc gia</label>
+            <select class="w-full bg-[#0c0c10] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-rose-500">
               <option selected>Việt Nam</option>
-              <option>Âu Mỹ</option>
+              <option>Tất cả quốc gia</option>
             </select>
           </div>
           <div>
-            <label class="block text-zinc-400 mb-1.5">Năm phát hành</label>
-            <select onchange="showToast('Đã áp dụng bộ lọc năm')" class="w-full bg-[#1d1d24] border border-white/10 rounded-lg px-3 py-2 text-zinc-100 focus:outline-none focus:border-rose-500">
-              <option>Tất cả các năm</option>
+            <label class="block text-[11px] text-zinc-400 mb-1">Năm phát hành</label>
+            <select class="w-full bg-[#0c0c10] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-rose-500">
               <option selected>2026</option>
-              <option>2025</option>
+              <option>Tất cả</option>
             </select>
+          </div>
+          <div class="flex items-end">
+            <button type="button" onclick="applyFilter()" class="w-full py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-semibold text-white transition-colors">
+              Lọc phim
+            </button>
           </div>
         </div>
       </div>
 
-      <!-- TAB PANEL: PHIM (Outside 16:9 Horizontal Movie Card) -->
-      <div id="panel-phim" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+      <!-- TAB CONTENT: MOVIES -->
+      <div id="search-panel-movies" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+        <!-- Outside Movie Card (Horizontal 16:9 Cover) -->
         <article
           onclick="navigateTo('detail')"
-          class="group cursor-pointer flex flex-col"
-          role="button"
-          tabindex="0"
-          onkeydown="if(event.key==='Enter'||event.key===' ') navigateTo('detail')"
+          class="group cursor-pointer rounded-xl overflow-hidden transition-transform duration-300 hover:-translate-y-1"
         >
-          <!-- Outside Horizontal Cover Photo (16:9) - bia-ngang.png -->
-          <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-zinc-900 border border-white/10 shadow-lg group-hover:border-rose-500/60 group-hover:shadow-rose-600/20 transition-all duration-300">
+          <div class="relative aspect-video w-full rounded-xl overflow-hidden bg-[#18181f] border border-white/10 shadow-xl">
             <img
               id="outside-cover-img"
               src="bia-ngang.png"
-              onerror="this.onerror=null; this.src='https://placehold.co/640x360/1a1a22/f43f5e?text=bia-ngang.png';"
-              alt="Romeo And Juliet - Bìa ngoài"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+              alt="Romeo And Juliet - Bìa ngang"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
-
-            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-rose-600/90 text-[10px] font-bold uppercase tracking-wider text-white shadow">
-              Full HD
-            </span>
-
-            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <div class="w-12 h-12 rounded-full bg-rose-600/95 text-white flex items-center justify-center shadow-xl shadow-rose-600/40 transform scale-90 group-hover:scale-100 transition-transform">
-                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M8 5v14l11-7z" />
-                </svg>
+            <!-- Badges -->
+            <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-rose-600 text-[10px] font-bold uppercase tracking-wider text-white shadow">
+                FULL HD
+              </span>
+              <span class="px-2 py-0.5 rounded bg-black/70 backdrop-blur-sm text-[10px] font-semibold text-zinc-200 border border-white/10">
+                15p
+              </span>
+            </div>
+            <!-- Hover Play Overlay -->
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-rose-600/90 text-white flex items-center justify-center shadow-lg shadow-rose-600/40 transform scale-90 group-hover:scale-100 transition-transform">
+                <svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
               </div>
             </div>
           </div>
 
           <div class="mt-3 px-0.5">
-            <h2 class="text-sm sm:text-base font-bold text-white group-hover:text-rose-400 transition-colors truncate">
+            <h2 class="text-sm sm:text-base font-bold text-white group-hover:text-rose-400 transition-colors line-clamp-1">
               Romeo And Juliet
             </h2>
-            <p class="text-xs text-zinc-400 mt-0.5 truncate">
+            <p class="text-xs text-zinc-400 mt-0.5 line-clamp-1">
               Một Bản Tình Ca Bất Tử (2026)
             </p>
           </div>
         </article>
       </div>
 
-      <!-- TAB PANEL: DIỄN VIÊN -->
-      <div id="panel-dienvien" class="hidden grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
+      <!-- TAB CONTENT: ACTORS -->
+      <div id="search-panel-actors" class="hidden grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
 
-      <!-- TAB PANEL: ĐẠO DIỄN -->
-      <div id="panel-daodien" class="hidden grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+      <!-- TAB CONTENT: DIRECTORS -->
+      <div id="search-panel-directors" class="hidden grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
     </section>
 
     <!-- ============================================================
-         VIEW 2: MOVIE DETAIL PAGE
+         VIEW 2: MOVIE DETAIL PAGE (TRANG CHI TIẾT PHIM)
          ============================================================ -->
-    <section id="view-detail" class="hidden animate-fade-in relative w-full">
-      <!-- Full-bleed Hero Backdrop Banner -->
-      <div class="relative w-full min-h-[540px] sm:min-h-[600px] lg:min-h-[650px] overflow-hidden">
-        <!-- Backdrop Image - bia-ngang.png -->
+    <section id="view-detail" class="hidden animate-fade-in">
+      <!-- Hero Backdrop Banner -->
+      <div class="relative w-full min-h-[520px] lg:min-h-[600px] overflow-hidden">
+        <!-- Backdrop Image -->
         <img
           id="detail-backdrop-img"
           src="bia-ngang.png"
-          onerror="this.onerror=null; this.src='https://placehold.co/1600x900/141418/f43f5e?text=bia-ngang.png';"
           alt="Romeo And Juliet Backdrop"
-          class="absolute inset-0 w-full h-full object-cover object-top scale-105 opacity-75"
+          class="absolute inset-0 w-full h-full object-cover object-center opacity-45 scale-105"
         />
+        <!-- Dark Cinematic Gradients -->
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-[#0a0a0c]/75 to-[#0a0a0c]/40"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0c] via-[#0a0a0c]/65 to-transparent"></div>
 
-        <div class="absolute inset-0 hero-vignette-bottom"></div>
-        <div class="absolute inset-0 hero-vignette-left"></div>
-
+        <!-- Detail Container -->
         <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16">
+          <!-- Back Button -->
           <button
             type="button"
             onclick="navigateTo('search')"
-            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-black/55 hover:bg-black/80 backdrop-blur-md border border-white/15 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition-all mb-8 sm:mb-14"
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-black/50 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-medium text-zinc-200 backdrop-blur-md transition-colors mb-8"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -420,25 +298,22 @@
             <span>Kết quả tìm kiếm</span>
           </button>
 
-          <!-- Main Two-Column Movie Header -->
-          <div class="flex flex-col md:flex-row items-start gap-8 lg:gap-10 mt-4 sm:mt-16">
-
-            <!-- Left Column: Vertical Poster (2:3) - poster-doc.png -->
-            <div class="w-48 sm:w-56 lg:w-64 shrink-0 mx-auto md:mx-0">
-              <div class="relative aspect-[2/3] w-full rounded-xl overflow-hidden shadow-2xl shadow-black/80 border border-white/15 bg-zinc-900">
+          <div class="flex flex-col md:flex-row gap-8 lg:gap-10 items-start">
+            <!-- Left Column: Vertical Poster + Meta -->
+            <div class="w-48 sm:w-56 md:w-64 shrink-0 mx-auto md:mx-0">
+              <div class="aspect-[2/3] w-full rounded-xl overflow-hidden bg-[#18181f] border border-white/15 shadow-2xl shadow-black/80">
                 <img
                   id="detail-poster-img"
                   src="poster-doc.png"
-                  onerror="this.onerror=null; this.src='https://placehold.co/400x600/1a1a22/f43f5e?text=poster-doc.png';"
                   alt="Romeo And Juliet Poster"
-                  class="w-full h-full object-cover object-center"
+                  class="w-full h-full object-cover"
                 />
               </div>
 
               <div class="mt-5 space-y-2 text-xs sm:text-sm text-zinc-400">
                 <div class="flex items-center justify-between md:justify-start md:gap-3">
                   <span class="text-zinc-500">Thời lượng:</span>
-                  <span class="text-zinc-200 font-medium">1h 55m</span>
+                  <span class="text-zinc-200 font-medium">15 phút</span>
                 </div>
                 <div class="flex items-center justify-between md:justify-start md:gap-3">
                   <span class="text-zinc-500">Quốc gia:</span>
@@ -449,31 +324,33 @@
                   <span class="text-zinc-200 font-medium">Gia Quý</span>
                 </div>
                 <div class="flex items-center justify-between md:justify-start md:gap-3">
-                  <span class="text-zinc-500">Phát hành:</span>
+                  <span class="text-zinc-500">Năm phát hành:</span>
                   <span class="text-zinc-200 font-medium">2026</span>
                 </div>
               </div>
             </div>
 
-            <!-- Right Column: Movie Title, Badges, Actions, Synopsis -->
-            <div class="flex-1 min-w-0 w-full">
-              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+            <!-- Right Column: Title, Badges, Actions, Synopsis, Cast -->
+            <div class="flex-1 min-w-0">
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
                 Romeo And Juliet
               </h1>
               <p class="text-sm sm:text-base text-zinc-300 mt-1.5 font-medium">
                 Một Bản Tình Ca Bất Tử (2026)
               </p>
 
+              <!-- Badges Row -->
               <div class="flex flex-wrap items-center gap-2.5 mt-4 text-xs font-semibold">
                 <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-400 text-black font-extrabold">
                   IMDb 9.8
                 </span>
                 <span class="px-2 py-1 rounded-md bg-white/10 text-zinc-200 border border-white/10">P</span>
                 <span class="px-2 py-1 rounded-md bg-white/10 text-zinc-200 border border-white/10">2026</span>
-                <span class="px-2 py-1 rounded-md bg-white/10 text-zinc-200 border border-white/10">1h 55m</span>
+                <span class="px-2 py-1 rounded-md bg-white/10 text-zinc-200 border border-white/10">15 phút</span>
                 <span class="px-2 py-1 rounded-md bg-rose-600/20 text-rose-400 border border-rose-500/30">Full HD</span>
               </div>
 
+              <!-- Genres -->
               <div class="flex flex-wrap items-center gap-2 mt-4">
                 <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-zinc-300">Tình Cảm</span>
                 <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-zinc-300">Chính Kịch</span>
@@ -484,8 +361,8 @@
               <div class="flex flex-wrap items-center gap-3 mt-6">
                 <button
                   type="button"
-                  onclick="openPlayer()"
-                  class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-white/15 hover:bg-rose-600 text-white font-bold text-sm sm:text-base border border-white/15 hover:border-rose-500 shadow-xl transition-all duration-200"
+                  onclick="navigateTo('watch', true)"
+                  class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm sm:text-base border border-rose-500 shadow-xl shadow-rose-600/30 transition-all duration-200"
                 >
                   <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
                     <path d="M8 5v14l11-7z" />
@@ -495,12 +372,12 @@
 
                 <button
                   type="button"
-                  id="btn-favorite"
+                  id="detail-btn-fav"
                   onclick="toggleFavorite()"
-                  class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-zinc-300 hover:text-rose-500 transition-colors"
+                  class="p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 hover:text-rose-500 transition-colors"
                   title="Yêu thích"
                 >
-                  <svg id="icon-favorite" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                   </svg>
                 </button>
@@ -508,19 +385,19 @@
                 <button
                   type="button"
                   onclick="showToast('Đã thêm Romeo And Juliet vào danh sách xem sau!')"
-                  class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-zinc-300 hover:text-white transition-colors"
+                  class="p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 hover:text-white transition-colors"
                   title="Thêm vào danh sách"
                 >
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h10M4 18h10m4-4v6m-3-3h6" />
                   </svg>
                 </button>
 
                 <button
                   type="button"
                   onclick="shareMovie()"
-                  class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-zinc-300 hover:text-white transition-colors"
-                  title="Chia sẻ liên kết"
+                  class="p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 hover:text-white transition-colors"
+                  title="Chia sẻ"
                 >
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
@@ -529,353 +406,481 @@
 
                 <button
                   type="button"
-                  onclick="showToast('Đã tạo phòng xem chung To3Movies!')"
-                  class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-zinc-300 hover:text-white transition-colors"
-                  title="Xem chung"
-                >
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                </button>
-
-                <button
-                  type="button"
                   onclick="openRatingModal()"
-                  class="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-sm font-medium text-amber-400 transition-colors"
+                  class="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-amber-400 text-xs sm:text-sm font-semibold transition-colors"
                 >
                   <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
                     <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
                   </svg>
-                  <span class="text-zinc-200">Đánh giá</span>
+                  <span>Đánh giá</span>
                 </button>
               </div>
 
-              <!-- Movie Synopsis -->
-              <div class="mt-9 pt-6 border-t border-white/10">
-                <h2 class="text-base sm:text-lg font-bold text-white mb-3">
-                  Nội dung phim Romeo And Juliet
-                </h2>
-                <div class="space-y-3 text-sm text-zinc-300 leading-relaxed max-w-4xl">
-                  <p>
-                    Phim chiếu rạp Việt Nam <strong class="text-white">Romeo And Juliet: Một Bản Tình Ca Bất Tử</strong> thuộc thể loại Tình Cảm, Chính Kịch, ra mắt năm 2026 do đạo diễn <strong class="text-white">Gia Quý</strong> thực hiện. Trên To3Movies: bản Full HD Vietsub + Âm thanh gốc.
-                  </p>
-                  <p>
-                    Lấy cảm hứng từ kiệt tác kinh điển của William Shakespeare với góc nhìn trẻ trung và đầy cảm xúc, câu chuyện xoay quanh mối tình vượt qua mọi rào cản giữa chàng trai <strong class="text-white">Romeo (Nhật Tiến)</strong> và nàng <strong class="text-white">Juliet (Ngọc Hân)</strong>. Với sự tham gia của dàn diễn viên tài năng: <strong class="text-zinc-200">Đình Phong</strong> (Ông Capulet), <strong class="text-zinc-200">Ánh Tuyết</strong> (Bà Capulet), <strong class="text-zinc-200">Hoàng Sơn</strong> (Bá tước Paris), <strong class="text-zinc-200">An Nhi</strong> (Tu sĩ Laurence), <strong class="text-zinc-200">Kim Thanh</strong> (Tybalt), <strong class="text-zinc-200">Gia Bảo</strong> (Mercutio) và <strong class="text-zinc-200">Thùy Trúc</strong> (Dẫn chuyện).
-                  </p>
-                </div>
+              <!-- Synopsis Section -->
+              <div class="mt-8 pt-6 border-t border-white/10 space-y-3">
+                <h2 class="text-base sm:text-lg font-bold text-white">Nội dung phim Romeo And Juliet</h2>
+                <p class="text-sm text-zinc-300 leading-relaxed">
+                  Phim ngắn chiếu rạp <strong>Romeo And Juliet: Một Bản Tình Ca Bất Tử</strong> (thời lượng 15 phút) do đạo diễn <strong>Gia Quý</strong> thực hiện, phát hành độc quyền trên <strong>To3Movies</strong> với chất lượng Full HD.
+                </p>
+                <p class="text-sm text-zinc-400 leading-relaxed">
+                  Lấy cảm hứng từ kiệt tác kinh điển của William Shakespeare, bộ phim tái hiện mối tình sâu đậm nhưng đầy trắc trở giữa chàng Romeo (Nhật Tiến) và nàng Juliet (Ngọc Hân) giữa những mâu thuẫn gia tộc. Với sự góp mặt đầy cảm xúc của dàn diễn viên: Đình Phong (Ông Capulet), Ánh Tuyết (Bà Capulet), Hoàng Sơn (Bá tước Paris), An Nhi (Tu sĩ Laurence), Kim Thanh (Tybalt), Gia Bảo (Mercutio) cùng giọng dẫn chuyện truyền cảm của Thùy Trúc.
+                </p>
               </div>
 
               <!-- Cast Chips -->
-              <div class="mt-7">
-                <h3 class="text-sm font-bold text-zinc-200 mb-3">Diễn viên chính</h3>
+              <div class="mt-6">
+                <h3 class="text-sm font-bold text-white mb-3">Dàn diễn viên &amp; Ê-kíp</h3>
                 <div id="detail-cast-list" class="flex flex-wrap gap-2"></div>
               </div>
             </div>
-
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 3: WATCH MOVIE PAGE (TRANG XEM PHIM GIỐNG ẢNH MẪU)
+         ============================================================ -->
+    <section id="view-watch" class="hidden animate-fade-in max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16">
+      <div id="watch-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT COLUMN: VIDEO PLAYER + TOOLBAR -->
+        <div id="watch-player-col" class="lg:col-span-8 xl:col-span-9 relative z-30">
+
+          <!-- Video Player Box (16:9) -->
+          <div class="relative w-full aspect-video bg-black rounded-xl overflow-hidden border border-white/10 shadow-2xl">
+            <!-- Trình phát file MP4 trực tiếp -->
+            <video
+              id="main-video-player"
+              class="w-full h-full object-contain bg-black"
+              controls
+              playsinline
+              preload="none"
+              poster="bia-ngang.png"
+            >
+              Trình duyệt của bạn không hỗ trợ phát video HTML5.
+            </video>
+
+            <!-- Trình phát nhúng YouTube / Google Drive -->
+            <iframe
+              id="embed-video-player"
+              class="hidden w-full h-full border-0 bg-black"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+              allowfullscreen
+            ></iframe>
+
+            <!-- Giao diện hướng dẫn khi chưa tìm thấy file phim.mp4 -->
+            <div id="video-missing-overlay" class="hidden absolute inset-0 bg-black/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center z-20">
+              <div class="w-14 h-14 rounded-full bg-rose-600/20 border border-rose-500/40 flex items-center justify-center text-rose-500 mb-3">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white mb-1">Chưa tìm thấy file video <code class="text-rose-400">phim.mp4</code></h3>
+              <p class="text-xs sm:text-sm text-zinc-400 max-w-md mb-5">
+                Bạn có thể chọn trực tiếp video 15 phút từ máy để xem thử ngay, hoặc dán link YouTube / Google Drive vào đây.
+              </p>
+              <div class="flex flex-wrap items-center justify-center gap-3">
+                <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs sm:text-sm font-semibold text-white transition-colors">
+                  <span>Chọn video từ máy (.mp4)</span>
+                  <input type="file" accept="video/*" onchange="handleLocalVideoSelect(event)" class="hidden" />
+                </label>
+                <button type="button" onclick="openVideoSourceModal()" class="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-semibold text-white border border-white/10 transition-colors">
+                  Dán link YouTube / Drive
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Toolbar Directly Below Player -->
+          <div class="mt-3 px-3 sm:px-4 py-2.5 rounded-xl bg-[#141418] border border-white/10 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <!-- Quay lại trang chi tiết -->
+              <button type="button" onclick="navigateTo('detail')" class="p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/10 transition-colors" title="Về trang chi tiết phim">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+              </button>
+
+              <!-- Yêu thích -->
+              <button type="button" id="watch-btn-fav" onclick="toggleFavorite()" class="p-2 rounded-lg text-zinc-300 hover:text-rose-500 hover:bg-white/10 transition-colors" title="Yêu thích">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
+              </button>
+
+              <!-- Thêm vào danh sách -->
+              <button type="button" onclick="showToast('Đã thêm Romeo And Juliet vào danh sách xem sau!')" class="p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/10 transition-colors" title="Thêm vào danh sách">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h10M4 18h10m4-4v6m-3-3h6" /></svg>
+              </button>
+
+              <!-- Nút đỏ tua nhanh 10 giây -->
+              <button type="button" onclick="skipForward10()" class="px-2.5 py-1.5 rounded-lg bg-rose-600/90 hover:bg-rose-500 text-white transition-colors flex items-center justify-center shadow shadow-rose-600/30" title="Tua nhanh +10 giây">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7" /></svg>
+              </button>
+
+              <!-- Mở rộng rạp phim -->
+              <button type="button" id="btn-theater-mode" onclick="toggleTheaterMode()" class="p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/10 transition-colors" title="Mở rộng khung hình">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" /></svg>
+              </button>
+
+              <!-- Tắt đèn -->
+              <button type="button" id="btn-lights" onclick="toggleLights()" class="p-2 rounded-lg text-zinc-300 hover:text-amber-400 hover:bg-white/10 transition-colors" title="Tắt / Bật đèn">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+              </button>
+
+              <!-- Đổi nguồn video -->
+              <button type="button" onclick="openVideoSourceModal()" class="p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/10 transition-colors" title="Đổi file video / Link YouTube, Google Drive">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+              </button>
+
+              <!-- Chia sẻ -->
+              <button type="button" onclick="shareMovie()" class="p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/10 transition-colors" title="Chia sẻ">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" /></svg>
+              </button>
+
+              <!-- Xem chung -->
+              <button type="button" onclick="showToast('Đã tạo phòng xem chung To3Movies!')" class="p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/10 transition-colors" title="Xem chung">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+              </button>
+
+              <!-- Chiếu lên TV -->
+              <button type="button" onclick="showToast('Đang tìm thiết bị TV gần đây...')" class="p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/10 transition-colors" title="Phát lên TV">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+              </button>
+            </div>
+
+            <!-- Báo lỗi -->
+            <button type="button" onclick="showToast('Cảm ơn bạn đã báo lỗi! Đội ngũ To3Movies sẽ kiểm tra ngay.')" class="p-2 rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-white/10 transition-colors" title="Báo lỗi phim">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" /></svg>
+            </button>
+          </div>
+
+          <!-- Share Prompt Row -->
+          <div class="mt-3 px-2 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5 text-xs text-zinc-400">
+              <span class="text-rose-500">🎈</span>
+              <span>Share giúp mình có thêm động lực duy trì web nha...</span>
+              <button type="button" onclick="shareMovie()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-rose-600/20 hover:bg-rose-600/35 border border-rose-500/40 text-rose-400 font-semibold transition-colors">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316" /></svg>
+                <span>Chia sẻ</span>
+              </button>
+            </div>
+
+            <button type="button" onclick="openVideoSourceModal()" class="text-xs text-zinc-400 hover:text-rose-400 underline underline-offset-2 transition-colors">
+              Đổi nguồn video (MP4 / YouTube / Drive)
+            </button>
+          </div>
+
+          <!-- Server Selector Box -->
+          <div class="mt-5 p-4 rounded-xl bg-[#141418] border border-white/10">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="text-zinc-400 font-semibold mr-1">Chọn Server:</span>
+                <button type="button" onclick="switchWatchServer(this, 'embed')" class="watch-server-btn px-3.5 py-1.5 rounded-lg bg-rose-600 text-white font-semibold transition-colors">Server #1 (YouTube Full HD)</button>
+                <button type="button" onclick="switchWatchServer(this, 'mp4')" class="watch-server-btn px-3.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-300 font-medium transition-colors">Server #2 (Chọn file / Link khác)</button>
+              </div>
+              <span class="text-[11px] text-zinc-500">Đang xem: Bản Full 15 phút</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN: MOVIE INFO SIDEBAR + RATING + RECOMMENDATIONS -->
+        <aside id="watch-sidebar" class="lg:col-span-4 xl:col-span-3 space-y-5">
+
+          <!-- Movie Mini Card -->
+          <div class="p-4 rounded-xl bg-[#111115] border border-white/5 space-y-4">
+            <div class="flex gap-3.5 items-start">
+              <img
+                id="watch-sidebar-poster"
+                src="poster-doc.png"
+                alt="Romeo And Juliet Poster"
+                class="w-24 sm:w-28 aspect-[2/3] rounded-lg object-cover border border-white/10 shrink-0 shadow-lg bg-[#18181f]"
+              />
+              <div class="min-w-0 flex-1 space-y-2">
+                <h2 class="text-base font-extrabold text-white leading-snug">Romeo And Juliet</h2>
+                <p class="text-xs text-zinc-400 truncate">Một Bản Tình Ca Bất Tử</p>
+
+                <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-bold">
+                  <span class="px-1.5 py-0.5 rounded bg-amber-400 text-black">IMDb 9.8</span>
+                  <span class="px-1.5 py-0.5 rounded bg-white/10 text-zinc-200">P</span>
+                  <span class="px-1.5 py-0.5 rounded bg-white/10 text-zinc-200">2026</span>
+                  <span class="px-1.5 py-0.5 rounded bg-white/10 text-zinc-200">15p</span>
+                </div>
+
+                <div class="text-[11px] text-zinc-300 font-medium">
+                  Hoàn Tất (Full 15 phút)
+                </div>
+
+                <div class="flex flex-wrap gap-1.5 text-[10px] text-zinc-300">
+                  <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10">Tình Cảm</span>
+                  <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10">Chính Kịch</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Green Completion Pill -->
+            <div class="flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-semibold">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              <span>Đã hoàn thành: Bản Full 15 phút</span>
+            </div>
+
+            <!-- Short Synopsis + Link back to detail -->
+            <div class="text-xs text-zinc-400 leading-relaxed space-y-2">
+              <p class="line-clamp-3">
+                Câu chuyện tình yêu bất tử giữa Romeo (Nhật Tiến) và Juliet (Ngọc Hân) do đạo diễn Gia Quý thực hiện cùng tập thể diễn viên đầy tài năng...
+              </p>
+              <button type="button" onclick="navigateTo('detail')" class="inline-flex items-center gap-1 text-rose-500 hover:text-rose-400 font-semibold transition-colors">
+                <span>Thông tin phim</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Rating Box -->
+          <div
+            onclick="openRatingModal()"
+            class="cursor-pointer p-4 rounded-xl bg-[#111115] hover:bg-[#17171d] border border-white/5 transition-colors flex items-center justify-between"
+          >
+            <div>
+              <h3 class="text-sm font-bold text-white">Đánh giá phim</h3>
+              <p class="text-xs text-amber-400 font-semibold mt-0.5">
+                <span id="sidebar-rating-score">10.0</span>/10 <span class="text-zinc-400 font-normal">(<span id="sidebar-rating-count">1</span> lượt)</span>
+              </p>
+            </div>
+            <div class="flex items-center gap-1.5 text-amber-400 font-bold text-sm">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+              <span id="sidebar-rating-badge">10.0</span>
+            </div>
+          </div>
+
+          <!-- Recommended Movies List -->
+          <div class="space-y-3">
+            <h3 class="text-sm font-bold text-white px-1">Đề xuất cho bạn</h3>
+            <div id="recommended-list" class="space-y-3"></div>
+          </div>
+
+        </aside>
+
       </div>
     </section>
 
   </main>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="w-full bg-[#0e0e12] border-t border-white/5 mt-auto">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
-
-        <div class="lg:col-span-4 space-y-5">
-          <button
-            type="button"
-            onclick="navigateTo('search')"
-            class="flex items-center gap-2.5 focus:outline-none"
-          >
-            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-rose-600 to-red-700 flex items-center justify-center shadow-lg shadow-rose-600/25">
-              <span class="text-white font-black text-base tracking-tighter">T3</span>
-            </div>
-            <span class="text-2xl font-extrabold tracking-tight text-white">
-              To3<span class="text-rose-500">Movies</span>
-            </span>
-          </button>
-
-          <div class="flex items-center gap-3 text-zinc-400">
-            <button type="button" onclick="showToast('Telegram To3Movies')" class="p-2 rounded-lg bg-white/5 hover:bg-white/10 hover:text-white transition-colors" aria-label="Telegram">
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
-            </button>
-            <button type="button" onclick="showToast('Facebook To3Movies')" class="p-2 rounded-lg bg-white/5 hover:bg-white/10 hover:text-white transition-colors" aria-label="Facebook">
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
-            </button>
-            <button type="button" onclick="showToast('YouTube To3Movies')" class="p-2 rounded-lg bg-white/5 hover:bg-white/10 hover:text-white transition-colors" aria-label="YouTube">
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M21.58 7.19c-.23-.86-.91-1.54-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42c-.86.23-1.54.91-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81c.23.86.91 1.54 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42c.86-.23 1.54-.91 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM10 15V9l5.2 3-5.2 3z"/></svg>
-            </button>
-            <button type="button" onclick="showToast('Instagram To3Movies')" class="p-2 rounded-lg bg-white/5 hover:bg-white/10 hover:text-white transition-colors" aria-label="Instagram">
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 01-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 017.8 2zm-.2 2A3.6 3.6 0 004 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 003.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 011.25 1.25A1.25 1.25 0 0117.25 8 1.25 1.25 0 0116 6.75a1.25 1.25 0 011.25-1.25zM12 7a5 5 0 015 5 5 5 0 01-5 5 5 5 0 01-5-5 5 5 0 015-5zm0 2a3 3 0 00-3 3 3 3 0 003 3 3 3 0 003-3 3 3 0 00-3-3z"/></svg>
-            </button>
+  <footer class="bg-[#0e0e12] border-t border-white/5 mt-auto">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- Column 1: Brand + Vietnam Badge -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-rose-500 to-red-700 flex items-center justify-center">
+            <span class="text-white font-black text-base tracking-tighter">T3</span>
           </div>
-
-          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-gradient-to-r from-red-950/90 to-rose-950/70 border border-rose-500/30 vn-badge-glow">
-            <span class="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-yellow-300 text-xs shadow">★</span>
-            <span class="text-xs font-bold text-rose-100">Hoàng Sa &amp; Trường Sa là của Việt Nam!</span>
-          </div>
+          <span class="text-xl font-black tracking-tight text-white">
+            TO3<span class="text-rose-500">MOVIES</span>
+          </span>
         </div>
 
-        <div class="lg:col-span-2 space-y-3">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-white">Duyệt phim</h3>
-          <ul class="space-y-2 text-xs text-zinc-400">
-            <li><button type="button" onclick="navigateTo('search')" class="hover:text-rose-400 transition-colors">Hôm nay xem gì</button></li>
-            <li><button type="button" onclick="navigateTo('search')" class="hover:text-rose-400 transition-colors">Phim Lẻ</button></li>
-            <li><button type="button" onclick="navigateTo('search')" class="hover:text-rose-400 transition-colors">Phim Bộ</button></li>
-            <li><button type="button" onclick="quickFilter('Tình Cảm')" class="hover:text-rose-400 transition-colors">Thể loại</button></li>
-            <li><button type="button" onclick="quickFilter('Việt Nam')" class="hover:text-rose-400 transition-colors">Quốc gia</button></li>
-            <li><button type="button" onclick="navigateTo('detail')" class="hover:text-rose-400 transition-colors">Phim chiếu rạp</button></li>
-          </ul>
+        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-gradient-to-r from-red-950/90 to-rose-950/70 border border-rose-500/30 text-xs font-semibold text-amber-200 shadow-lg shadow-rose-900/20">
+          <span class="w-4 h-4 rounded-full bg-red-600 flex items-center justify-center text-[10px] text-amber-300">★</span>
+          <span>Hoàng Sa &amp; Trường Sa là của Việt Nam!</span>
         </div>
+      </div>
 
-        <div class="lg:col-span-2 space-y-3">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-white">Thông tin</h3>
-          <ul class="space-y-2 text-xs text-zinc-400">
-            <li><button type="button" onclick="showToast('Tính năng đang cập nhật')" class="hover:text-rose-400 transition-colors">Hỏi - Đáp</button></li>
-            <li><button type="button" onclick="showToast('Chính sách bảo mật To3Movies')" class="hover:text-rose-400 transition-colors">Chính sách bảo mật</button></li>
-            <li><button type="button" onclick="showToast('Điều khoản sử dụng To3Movies')" class="hover:text-rose-400 transition-colors">Điều khoản sử dụng</button></li>
-            <li><button type="button" onclick="showToast('To3Movies - Rạp phim trực tuyến')" class="hover:text-rose-400 transition-colors">Giới thiệu</button></li>
-            <li><button type="button" onclick="showToast('Liên hệ: contact@to3movies.vn')" class="hover:text-rose-400 transition-colors">Liên hệ</button></li>
-          </ul>
-        </div>
+      <!-- Column 2: Duyệt Phim -->
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">DUYỆT PHIM</h4>
+        <ul class="space-y-2 text-xs text-zinc-400">
+          <li><button type="button" onclick="navigateTo('search')" class="hover:text-white transition-colors">Hôm nay xem gì</button></li>
+          <li><button type="button" onclick="navigateTo('detail')" class="hover:text-white transition-colors">Phim Lẻ</button></li>
+          <li><button type="button" onclick="navigateTo('search')" class="hover:text-white transition-colors">Phim Bộ</button></li>
+          <li><button type="button" onclick="navigateTo('search')" class="hover:text-white transition-colors">Thể loại</button></li>
+          <li><button type="button" onclick="navigateTo('search')" class="hover:text-white transition-colors">Quốc gia</button></li>
+        </ul>
+      </div>
 
-        <div class="lg:col-span-4 space-y-3">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-white">Về To3Movies</h3>
-          <p class="text-xs text-zinc-400 leading-relaxed">
-            Xem phim online Full HD miễn phí trên <span class="text-zinc-200 font-semibold">To3Movies</span>: phim lẻ, phim bộ, phim chiếu rạp, tình cảm, chính kịch, hành động Vietsub và thuyết minh, cập nhật mỗi ngày.
-          </p>
-          <p class="text-[11px] text-zinc-500 pt-2">
-            © 2026 To3Movies. All rights reserved.
-          </p>
-        </div>
+      <!-- Column 3: Thông Tin -->
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">THÔNG TIN</h4>
+        <ul class="space-y-2 text-xs text-zinc-400">
+          <li><button type="button" onclick="showToast('To3Movies hoàn toàn miễn phí!')" class="hover:text-white transition-colors">Hỏi-Đáp</button></li>
+          <li><button type="button" onclick="showToast('Chính sách bảo mật To3Movies')" class="hover:text-white transition-colors">Chính sách bảo mật</button></li>
+          <li><button type="button" onclick="showToast('Điều khoản sử dụng To3Movies')" class="hover:text-white transition-colors">Điều khoản sử dụng</button></li>
+          <li><button type="button" onclick="showToast('Liên hệ ê-kíp Tổ 3')" class="hover:text-white transition-colors">Liên hệ</button></li>
+        </ul>
+      </div>
 
+      <!-- Column 4: Về To3Movies -->
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">VỀ TO3MOVIES</h4>
+        <p class="text-xs text-zinc-400 leading-relaxed">
+          Xem phim online Full HD miễn phí trên To3Movies: phim lẻ, phim chiếu rạp, tình cảm, chính kịch, học đường cập nhật mỗi ngày.
+        </p>
       </div>
     </div>
   </footer>
 
-  <!-- Floating Gift Button -->
-  <button
-    type="button"
-    onclick="showToast('Chúc bạn xem phim Romeo And Juliet thật vui vẻ trên To3Movies!')"
-    class="fixed bottom-5 right-5 z-30 w-11 h-11 rounded-full bg-gradient-to-br from-rose-600 to-amber-500 text-white shadow-xl shadow-rose-600/30 hover:scale-110 transition-transform flex items-center justify-center text-lg"
-    title="Quà tặng To3Movies"
-  >
-    🎁
-  </button>
+  <!-- ==================== MODALS ==================== -->
 
-  <!-- ==================== THEATER VIDEO PLAYER MODAL ==================== -->
-  <div id="player-modal" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
-    <div id="player-container" class="w-full max-w-5xl bg-[#121216] rounded-2xl border border-white/10 overflow-hidden shadow-2xl flex flex-col">
-      <!-- Player Header -->
-      <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 bg-[#18181f] border-b border-white/10">
-        <div class="flex items-center gap-3 min-w-0">
-          <span class="px-2 py-0.5 rounded bg-rose-600 text-[10px] font-bold uppercase text-white shrink-0">Đang phát</span>
-          <h3 class="text-sm sm:text-base font-bold text-white truncate">Romeo And Juliet - Một Bản Tình Ca Bất Tử (Full HD)</h3>
-        </div>
-        <button
-          type="button"
-          onclick="closePlayer()"
-          class="p-1.5 rounded-lg bg-white/5 hover:bg-rose-600 text-zinc-300 hover:text-white transition-colors"
-          aria-label="Đóng trình phát"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+  <!-- 1. IMAGE UPLOAD MODAL -->
+  <div id="image-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-[#16161c] border border-white/10 rounded-2xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-white">Chèn ảnh bìa phim</h3>
+        <button type="button" onclick="closeImageModal()" class="text-zinc-400 hover:text-white p-1">✕</button>
       </div>
+      <p class="text-xs text-zinc-400 mb-5">
+        Chọn 2 ảnh từ máy để xem thử ngay trong trình duyệt (ảnh sẽ được lưu tạm trên máy của bạn).
+      </p>
 
-      <!-- Simulated Cinema Screen -->
-      <div class="relative aspect-video w-full bg-black overflow-hidden group">
-        <img
-          src="bia-ngang.png"
-          onerror="this.onerror=null; this.src='https://placehold.co/1280x720/111115/f43f5e?text=Romeo+And+Juliet+Player';"
-          alt="Romeo And Juliet Player"
-          id="player-poster-bg"
-          class="w-full h-full object-cover opacity-55 transition-transform duration-700"
-        />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/40"></div>
+      <div class="space-y-4">
+        <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+          <label class="block text-xs font-semibold text-white mb-2">1. Ảnh bìa ngang &amp; Backdrop (bia-ngang.png)</label>
+          <input type="file" accept="image/*" onchange="handleImageUpload(event, 'horizontal')" class="block w-full text-xs text-zinc-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-rose-600 file:text-white hover:file:bg-rose-500 cursor-pointer" />
+        </div>
 
-        <!-- Center Play/Pause Overlay -->
-        <button
-          type="button"
-          onclick="togglePlayPause()"
-          class="absolute inset-0 flex flex-col items-center justify-center focus:outline-none"
-        >
-          <div id="player-center-btn" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-rose-600/90 hover:bg-rose-500 text-white flex items-center justify-center shadow-2xl shadow-rose-600/40 transition-transform hover:scale-105">
-            <svg id="player-center-icon" class="w-8 h-8 ml-1" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M8 5v14l11-7z" />
-            </svg>
-          </div>
-          <span id="player-status-text" class="mt-3 px-3 py-1 rounded-full bg-black/60 text-xs text-zinc-200 font-medium">
-            Nhấn để phát phim
-          </span>
-        </button>
-
-        <!-- Bottom Player Controls -->
-        <div class="absolute bottom-0 inset-x-0 px-4 sm:px-6 pb-4 pt-10 bg-gradient-to-t from-black to-transparent">
-          <div class="flex items-center gap-3 mb-2.5">
-            <span id="player-current-time" class="text-[11px] font-mono text-zinc-300 w-11">00:00</span>
-            <input
-              id="player-seek"
-              type="range"
-              min="0"
-              max="6900"
-              value="0"
-              oninput="seekPlayer(this.value)"
-              class="flex-1 accent-rose-600 h-1.5 bg-white/20 rounded-lg cursor-pointer"
-            />
-            <span class="text-[11px] font-mono text-zinc-400 w-11 text-right">1:55:00</span>
-          </div>
-
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-3">
-              <button type="button" onclick="togglePlayPause()" class="text-white hover:text-rose-400 transition-colors" title="Phát / Tạm dừng">
-                <svg id="player-small-icon" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-              </button>
-              <span class="text-xs text-zinc-300 hidden sm:inline">HD 1080p • Vietsub</span>
-            </div>
-
-            <button type="button" onclick="toggleFullscreen()" class="text-zinc-300 hover:text-white transition-colors" title="Toàn màn hình">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
-              </svg>
-            </button>
-          </div>
+        <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+          <label class="block text-xs font-semibold text-white mb-2">2. Ảnh poster dọc (poster-doc.png)</label>
+          <input type="file" accept="image/*" onchange="handleImageUpload(event, 'vertical')" class="block w-full text-xs text-zinc-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-rose-600 file:text-white hover:file:bg-rose-500 cursor-pointer" />
         </div>
       </div>
 
-      <!-- Server Selector Footer -->
-      <div class="px-4 sm:px-6 py-3.5 bg-[#15151b] flex flex-wrap items-center justify-between gap-3 text-xs">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-zinc-400 font-medium mr-1">Chọn Server:</span>
-          <button type="button" onclick="selectServer(this, 'Server #1 (Vietsub)')" class="server-btn px-3 py-1.5 rounded-lg bg-rose-600 text-white font-semibold transition-colors">Server #1 (Vietsub)</button>
-          <button type="button" onclick="selectServer(this, 'Server #2 (Thuyết Minh)')" class="server-btn px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-300 font-medium transition-colors">Server #2 (Thuyết Minh)</button>
-          <button type="button" onclick="selectServer(this, 'Server #3 (Dự phòng)')" class="server-btn px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-300 font-medium transition-colors">Server #3 (Dự phòng)</button>
-        </div>
-        <span class="text-zinc-500">To3Movies Cinema Player</span>
+      <div class="mt-5 flex items-center justify-between">
+        <button type="button" onclick="resetCustomImages()" class="text-xs text-zinc-400 hover:text-rose-400 underline">Khôi phục mặc định</button>
+        <button type="button" onclick="closeImageModal()" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-semibold text-white">Xong</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== RATING MODAL ==================== -->
+  <!-- 2. VIDEO SOURCE MODAL -->
+  <div id="video-source-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-[#16161c] border border-white/10 rounded-2xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-lg font-bold text-white">Chọn nguồn video 15 phút</h3>
+        <button type="button" onclick="closeVideoSourceModal()" class="text-zinc-400 hover:text-white p-1">✕</button>
+      </div>
+      <p class="text-xs text-zinc-400 mb-5 leading-relaxed">
+        Mở trực tiếp file <code class="text-rose-400">.mp4</code> từ máy tính hoặc dán link <strong>YouTube</strong> / <strong>Google Drive</strong> để phát ngay.
+      </p>
+
+      <div class="space-y-4">
+        <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+          <label class="block text-sm font-semibold text-white mb-1">Cách 1: Chọn file video từ máy tính</label>
+          <p class="text-xs text-zinc-400 mb-3">Hỗ trợ MP4, WebM, MOV — phát mượt tức thì ở độ phân giải gốc.</p>
+          <input
+            type="file"
+            accept="video/*"
+            onchange="handleLocalVideoSelect(event)"
+            class="block w-full text-xs text-zinc-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-rose-600 file:text-white hover:file:bg-rose-500 cursor-pointer"
+          />
+        </div>
+
+        <form onsubmit="handleEmbedLinkSubmit(event)" class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-3">
+          <div>
+            <label class="block text-sm font-semibold text-white mb-1">Cách 2: Dán link YouTube hoặc Google Drive</label>
+            <p class="text-xs text-zinc-400">Khuyên dùng khi đưa lên GitHub Pages vì video 15 phút thường nặng hơn 25MB.</p>
+          </div>
+          <input
+            id="embed-url-input"
+            type="url"
+            placeholder="https://www.youtube.com/watch?v=... hoặc link Google Drive"
+            class="w-full bg-[#101014] border border-white/10 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-rose-500"
+          />
+          <button type="submit" class="w-full py-2.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs sm:text-sm font-bold text-white transition-colors">
+            Phát từ link này
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. RATING MODAL -->
   <div id="rating-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-[#16161c] border border-white/10 rounded-2xl p-6 shadow-2xl">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-bold text-white">Đánh giá Romeo And Juliet</h3>
+    <div class="w-full max-w-sm bg-[#16161c] border border-white/10 rounded-2xl p-6 shadow-2xl text-center">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-bold text-white">Đánh giá Romeo And Juliet</h3>
         <button type="button" onclick="closeRatingModal()" class="text-zinc-400 hover:text-white p-1">✕</button>
       </div>
-      <p class="text-xs text-zinc-400 mb-5">Bạn cảm thấy bộ phim này thế nào? Hãy chọn số sao yêu thích:</p>
-
-      <div id="rating-stars" class="flex items-center justify-center gap-2 mb-6">
-        <button type="button" onclick="setRating(1)" class="star-btn text-3xl text-amber-400 hover:scale-110 transition-transform">★</button>
-        <button type="button" onclick="setRating(2)" class="star-btn text-3xl text-amber-400 hover:scale-110 transition-transform">★</button>
-        <button type="button" onclick="setRating(3)" class="star-btn text-3xl text-amber-400 hover:scale-110 transition-transform">★</button>
-        <button type="button" onclick="setRating(4)" class="star-btn text-3xl text-amber-400 hover:scale-110 transition-transform">★</button>
-        <button type="button" onclick="setRating(5)" class="star-btn text-3xl text-amber-400 hover:scale-110 transition-transform">★</button>
+      <p class="text-xs text-zinc-400 mb-4">Bạn chấm bộ phim này mấy sao?</p>
+      <div id="rating-stars" class="flex items-center justify-center gap-2 mb-5">
+        <button type="button" onclick="setRating(1)" class="star-btn text-3xl text-amber-400">★</button>
+        <button type="button" onclick="setRating(2)" class="star-btn text-3xl text-amber-400">★</button>
+        <button type="button" onclick="setRating(3)" class="star-btn text-3xl text-amber-400">★</button>
+        <button type="button" onclick="setRating(4)" class="star-btn text-3xl text-amber-400">★</button>
+        <button type="button" onclick="setRating(5)" class="star-btn text-3xl text-amber-400">★</button>
       </div>
-
-      <div class="flex justify-end gap-2">
-        <button type="button" onclick="closeRatingModal()" class="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-sm text-zinc-300">Hủy</button>
-        <button type="button" onclick="submitRating()" class="px-5 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-sm font-semibold text-white">Gửi đánh giá</button>
-      </div>
+      <button type="button" onclick="submitRating()" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-sm font-bold text-white transition-colors">
+        Gửi đánh giá
+      </button>
     </div>
   </div>
 
-  <!-- ==================== MEMBER MODAL ==================== -->
+  <!-- 4. MEMBER MODAL -->
   <div id="member-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-[#16161c] border border-white/10 rounded-2xl p-6 shadow-2xl">
+    <div class="w-full max-w-sm bg-[#16161c] border border-white/10 rounded-2xl p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-bold text-white">Đăng nhập Thành viên</h3>
+        <h3 class="text-lg font-bold text-white">Đăng nhập To3Movies</h3>
         <button type="button" onclick="closeMemberModal()" class="text-zinc-400 hover:text-white p-1">✕</button>
       </div>
-      <form onsubmit="handleMemberSubmit(event)" class="space-y-4">
+      <form onsubmit="handleMemberSubmit(event)" class="space-y-3.5">
         <div>
-          <label class="block text-xs text-zinc-400 mb-1.5">Email hoặc Tên đăng nhập</label>
-          <input type="text" required placeholder="nhapemail@to3movies.vn" class="w-full bg-white/5 border border-white/10 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-rose-500" />
+          <label class="block text-xs text-zinc-400 mb-1">Email hoặc tên đăng nhập</label>
+          <input type="text" required placeholder="thanhvien@to3movies.vn" class="w-full bg-[#101014] border border-white/10 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-rose-500" />
         </div>
         <div>
-          <label class="block text-xs text-zinc-400 mb-1.5">Mật khẩu</label>
-          <input type="password" required placeholder="••••••••" class="w-full bg-white/5 border border-white/10 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-rose-500" />
+          <label class="block text-xs text-zinc-400 mb-1">Mật khẩu</label>
+          <input type="password" required placeholder="••••••••" class="w-full bg-[#101014] border border-white/10 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-rose-500" />
         </div>
-        <button type="submit" class="w-full py-2.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-sm font-bold text-white shadow-lg shadow-rose-600/25 transition-colors">
-          Đăng nhập To3Movies
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-sm font-bold text-white transition-colors">
+          Đăng nhập
         </button>
       </form>
     </div>
   </div>
 
-  <!-- ==================== IMAGE UPLOAD MODAL ==================== -->
-  <div id="image-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-lg bg-[#16161c] border border-white/10 rounded-2xl p-6 shadow-2xl">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="text-lg font-bold text-white">Chèn ảnh bìa Romeo And Juliet</h3>
-        <button type="button" onclick="closeImageModal()" class="text-zinc-400 hover:text-white p-1">✕</button>
-      </div>
-      <p class="text-xs text-zinc-400 mb-5 leading-relaxed">
-        Khi chạy trên GitHub, web sẽ tự lấy 2 ảnh <code class="text-rose-400">bia-ngang.png</code> và <code class="text-rose-400">poster-doc.png</code> đặt cùng thư mục. Nếu xem thử trực tiếp tại đây, bạn có thể chọn ảnh từ máy:
-      </p>
-
-      <div class="space-y-4">
-        <div class="p-4 rounded-xl bg-white/5 border border-white/10">
-          <label class="block text-sm font-semibold text-white mb-1">
-            1. Ảnh ngang (bia-ngang.png — Khung ngoài &amp; Backdrop)
-          </label>
-          <p class="text-xs text-zinc-400 mb-3">Ảnh nhóm đông người có dòng chữ "Một Bản Tình Ca Bất Tử".</p>
-          <input
-            type="file"
-            accept="image/*"
-            onchange="handleImageUpload(event, 'horizontal')"
-            class="block w-full text-xs text-zinc-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-rose-600 file:text-white hover:file:bg-rose-500 cursor-pointer"
-          />
-        </div>
-
-        <div class="p-4 rounded-xl bg-white/5 border border-white/10">
-          <label class="block text-sm font-semibold text-white mb-1">
-            2. Ảnh dọc (poster-doc.png — Khung Poster chi tiết phim)
-          </label>
-          <p class="text-xs text-zinc-400 mb-3">Ảnh dọc 2 diễn viên chính Romeo &amp; Juliet dưới cổng hoa.</p>
-          <input
-            type="file"
-            accept="image/*"
-            onchange="handleImageUpload(event, 'vertical')"
-            class="block w-full text-xs text-zinc-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-rose-600 file:text-white hover:file:bg-rose-500 cursor-pointer"
-          />
-        </div>
-      </div>
-
-      <div class="flex items-center justify-between mt-6 pt-4 border-t border-white/10">
-        <button type="button" onclick="resetCustomImages()" class="text-xs text-zinc-400 hover:text-rose-400 transition-colors">
-          Khôi phục mặc định
-        </button>
-        <button type="button" onclick="closeImageModal()" class="px-5 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-sm font-semibold text-white">
-          Xong
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== TOAST NOTIFICATION ==================== -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
-    <div class="px-4 py-2.5 rounded-xl bg-zinc-900/95 border border-white/15 text-xs sm:text-sm font-medium text-white shadow-2xl flex items-center gap-2">
-      <span class="w-2 h-2 rounded-full bg-rose-500"></span>
-      <span id="toast-message">Thông báo</span>
-    </div>
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl bg-[#181820] border border-rose-500/40 text-xs sm:text-sm font-medium text-white shadow-2xl opacity-0 pointer-events-none translate-y-2 transition-all duration-300">
+    Thông báo
   </div>
 
   <!-- ==================== APPLICATION LOGIC ==================== -->
   <script>
     (function () {
+      // ============================================================
+      // CẤU HÌNH VIDEO 15 PHÚT (ĐÃ GẮN LINK YOUTUBE CỦA BẠN)
+      // ============================================================
+      const DEFAULT_YOUTUBE_URL = 'https://youtu.be/sk71UWaRHI0';
+      const VIDEO_CONFIG = {
+        type: 'embed',
+        url: DEFAULT_YOUTUBE_URL
+      };
+
+      // Inline SVG fallbacks (không dùng link ngoài để tránh lỗi mạng/CSP)
+      const FALLBACK_HORIZONTAL =
+        'data:image/svg+xml;charset=UTF-8,' +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">' +
+          '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1b2e"/><stop offset="100%" stop-color="#0f0f15"/></linearGradient></defs>' +
+          '<rect width="800" height="450" fill="url(#g)"/>' +
+          '<text x="400" y="210" fill="#f43f5e" font-family="sans-serif" font-size="38" font-weight="bold" text-anchor="middle">Romeo And Juliet</text>' +
+          '<text x="400" y="255" fill="#a1a1aa" font-family="sans-serif" font-size="18" text-anchor="middle">Đặt ảnh bia-ngang.png cùng thư mục hoặc bấm Chèn ảnh</text>' +
+          '</svg>'
+        );
+
+      const FALLBACK_VERTICAL =
+        'data:image/svg+xml;charset=UTF-8,' +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600">' +
+          '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1b2e"/><stop offset="100%" stop-color="#0f0f15"/></linearGradient></defs>' +
+          '<rect width="400" height="600" fill="url(#g)"/>' +
+          '<text x="200" y="285" fill="#f43f5e" font-family="sans-serif" font-size="30" font-weight="bold" text-anchor="middle">Romeo &amp; Juliet</text>' +
+          '<text x="200" y="325" fill="#a1a1aa" font-family="sans-serif" font-size="14" text-anchor="middle">poster-doc.png</text>' +
+          '</svg>'
+        );
+
       let currentView = 'search';
       let isFavorite = false;
+      let isLightsOff = false;
+      let isTheaterMode = false;
       let selectedRating = 5;
-      let isPlaying = false;
-      let currentSeconds = 0;
-      let playerTimer = null;
+      let ratingCount = 1;
       let toastTimer = null;
 
       const castData = [
@@ -894,247 +899,385 @@
         { name: 'Gia Quý', role: 'Đạo diễn • Phim chiếu rạp' }
       ];
 
+      const recommendedMovies = [
+        { title: 'Hậu Trường Romeo & Juliet', sub: 'Behind The Scenes (2026)', meta: 'P • Full HD • 5p', badge: 'Đặc biệt', color: 'from-rose-700 to-amber-600' },
+        { title: 'Một Bản Tình Ca Bất Tử (MV)', sub: 'Official Soundtrack', meta: 'P • Full HD • 4p', badge: 'Âm nhạc', color: 'from-indigo-700 to-purple-600' },
+        { title: 'Kỷ Niệm Thanh Xuân Tổ 3', sub: 'Youth Memories (2026)', meta: 'P • Full HD • 12p', badge: 'Học đường', color: 'from-emerald-700 to-teal-600' },
+        { title: 'Chuyện Tình Cổng Hoa Hồng', sub: 'The Rose Archway', meta: 'P • Full HD • 15p', badge: 'Tình cảm', color: 'from-pink-700 to-rose-600' }
+      ];
+
+      function attachImageFallbacks() {
+        const hIds = ['outside-cover-img', 'detail-backdrop-img'];
+        const vIds = ['detail-poster-img', 'watch-sidebar-poster'];
+
+        hIds.forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) {
+            el.onerror = function () {
+              this.onerror = null;
+              this.src = FALLBACK_HORIZONTAL;
+            };
+          }
+        });
+
+        vIds.forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) {
+            el.onerror = function () {
+              this.onerror = null;
+              this.src = FALLBACK_VERTICAL;
+            };
+          }
+        });
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+        }, 2800);
+      }
+
       function renderPeopleCards() {
-        const castContainer = document.getElementById('panel-dienvien');
-        const directorContainer = document.getElementById('panel-daodien');
-        const detailCastList = document.getElementById('detail-cast-list');
+        const actorsEl = document.getElementById('search-panel-actors');
+        const directorsEl = document.getElementById('search-panel-directors');
+        const detailCastEl = document.getElementById('detail-cast-list');
 
-        if (castContainer) {
-          castContainer.innerHTML = castData.map(function (person) {
+        if (actorsEl) {
+          actorsEl.innerHTML = castData.map(function (person) {
+            const initial = person.name.split(' ').pop().charAt(0).toUpperCase();
             return (
-              '<div onclick="navigateTo(\'detail\')" class="cursor-pointer p-4 rounded-xl bg-[#141418] hover:bg-[#1c1c24] border border-white/10 hover:border-rose-500/50 transition-all flex items-center gap-3">' +
-                '<div class="w-11 h-11 rounded-full bg-gradient-to-br from-rose-600/80 to-red-800/80 flex items-center justify-center text-sm font-bold text-white shrink-0">' +
-                  person.name.charAt(0) +
-                '</div>' +
+              '<div onclick="navigateTo(\'detail\')" class="cursor-pointer p-4 rounded-xl bg-[#141418] hover:bg-[#1b1b22] border border-white/5 transition-colors flex items-center gap-3">' +
+                '<div class="w-11 h-11 rounded-full bg-rose-600/20 border border-rose-500/30 flex items-center justify-center text-rose-400 font-bold shrink-0">' + initial + '</div>' +
                 '<div class="min-w-0">' +
-                  '<p class="text-sm font-bold text-white truncate">' + person.name + '</p>' +
-                  '<p class="text-xs text-zinc-400 truncate">Vai: ' + person.role + '</p>' +
+                  '<div class="text-sm font-bold text-white truncate">' + person.name + '</div>' +
+                  '<div class="text-xs text-zinc-400 truncate">Vai ' + person.role + '</div>' +
                 '</div>' +
               '</div>'
             );
           }).join('');
         }
 
-        if (directorContainer) {
-          directorContainer.innerHTML = directorData.map(function (dir) {
+        if (directorsEl) {
+          directorsEl.innerHTML = directorData.map(function (person) {
             return (
-              '<div onclick="navigateTo(\'detail\')" class="cursor-pointer p-4 rounded-xl bg-[#141418] hover:bg-[#1c1c24] border border-white/10 hover:border-rose-500/50 transition-all flex items-center gap-3">' +
-                '<div class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-500 to-rose-600 flex items-center justify-center text-base font-bold text-white shrink-0">' +
-                  dir.name.charAt(0) +
-                '</div>' +
+              '<div onclick="navigateTo(\'detail\')" class="cursor-pointer p-4 rounded-xl bg-[#141418] hover:bg-[#1b1b22] border border-white/5 transition-colors flex items-center gap-3">' +
+                '<div class="w-12 h-12 rounded-full bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-300 font-bold shrink-0">GQ</div>' +
                 '<div class="min-w-0">' +
-                  '<p class="text-sm font-bold text-white truncate">' + dir.name + '</p>' +
-                  '<p class="text-xs text-zinc-400 truncate">' + dir.role + '</p>' +
+                  '<div class="text-sm font-bold text-white truncate">' + person.name + '</div>' +
+                  '<div class="text-xs text-zinc-400 truncate">' + person.role + '</div>' +
                 '</div>' +
               '</div>'
             );
           }).join('');
         }
 
-        if (detailCastList) {
-          detailCastList.innerHTML = castData.map(function (person) {
+        if (detailCastEl) {
+          detailCastEl.innerHTML = castData.map(function (person) {
             return (
               '<span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-zinc-200">' +
-                '<strong>' + person.name + '</strong> <span class="text-zinc-400">(' + person.role + ')</span>' +
+                '<strong class="text-white">' + person.name + '</strong>' +
+                ' <span class="text-zinc-400">(' + person.role + ')</span>' +
               '</span>'
             );
           }).join('');
         }
       }
 
-      function navigateTo(view) {
+      function renderRecommendedMovies() {
+        const container = document.getElementById('recommended-list');
+        if (!container) return;
+
+        container.innerHTML = recommendedMovies.map(function (item) {
+          return (
+            '<div onclick="navigateTo(\'watch\', true); showToast(\'Đang phát: Romeo And Juliet\')" class="cursor-pointer group flex items-center gap-3 p-2 rounded-xl hover:bg-white/5 transition-colors">' +
+              '<div class="relative w-16 h-24 rounded-lg overflow-hidden shrink-0 bg-gradient-to-br ' + item.color + ' border border-white/10 flex items-center justify-center p-1.5 text-center">' +
+                '<span class="text-[9px] font-extrabold uppercase tracking-wider text-white/90 leading-tight">' + item.badge + '</span>' +
+              '</div>' +
+              '<div class="min-w-0 flex-1">' +
+                '<h4 class="text-xs sm:text-sm font-bold text-zinc-100 group-hover:text-rose-400 transition-colors line-clamp-2">' + item.title + '</h4>' +
+                '<p class="text-[11px] text-zinc-400 truncate mt-0.5">' + item.sub + '</p>' +
+                '<p class="text-[10px] text-zinc-500 mt-1">' + item.meta + '</p>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function convertToEmbedUrl(rawUrl, autoPlay) {
+        if (!rawUrl) return '';
+        const url = rawUrl.trim();
+
+        const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/);
+        if (ytMatch && ytMatch[1]) {
+          return 'https://www.youtube.com/embed/' + ytMatch[1] + '?autoplay=' + (autoPlay ? '1' : '0') + '&rel=0';
+        }
+
+        const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+        if (driveMatch && driveMatch[1]) {
+          return 'https://drive.google.com/file/d/' + driveMatch[1] + '/preview';
+        }
+
+        return url;
+      }
+
+      function setupVideoFromConfig(autoPlay) {
+        const videoEl = document.getElementById('main-video-player');
+        const embedEl = document.getElementById('embed-video-player');
+        const missingEl = document.getElementById('video-missing-overlay');
+        if (!videoEl || !embedEl) return;
+
+        if (missingEl) missingEl.classList.add('hidden');
+
+        if (VIDEO_CONFIG.type === 'embed' && VIDEO_CONFIG.url) {
+          videoEl.pause();
+          videoEl.classList.add('hidden');
+          embedEl.classList.remove('hidden');
+          embedEl.src = convertToEmbedUrl(VIDEO_CONFIG.url, autoPlay);
+        } else {
+          embedEl.src = '';
+          embedEl.classList.add('hidden');
+          videoEl.classList.remove('hidden');
+          videoEl.onerror = handleVideoError;
+
+          if (VIDEO_CONFIG.url && videoEl.getAttribute('src') !== VIDEO_CONFIG.url) {
+            videoEl.src = VIDEO_CONFIG.url;
+            videoEl.load();
+          }
+
+          if (autoPlay) {
+            const playPromise = videoEl.play();
+            if (playPromise !== undefined) {
+              playPromise.catch(function () {});
+            }
+          }
+        }
+      }
+
+      function handleVideoError() {
+        const missingEl = document.getElementById('video-missing-overlay');
+        if (missingEl && VIDEO_CONFIG.type === 'mp4') {
+          missingEl.classList.remove('hidden');
+        }
+      }
+
+      function handleLocalVideoSelect(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+
+        const objectUrl = URL.createObjectURL(file);
+        VIDEO_CONFIG.type = 'mp4';
+        VIDEO_CONFIG.url = objectUrl;
+
+        const videoEl = document.getElementById('main-video-player');
+        const embedEl = document.getElementById('embed-video-player');
+        const missingEl = document.getElementById('video-missing-overlay');
+
+        if (missingEl) missingEl.classList.add('hidden');
+        if (embedEl) {
+          embedEl.src = '';
+          embedEl.classList.add('hidden');
+        }
+        if (videoEl) {
+          videoEl.classList.remove('hidden');
+          videoEl.src = objectUrl;
+          videoEl.load();
+          videoEl.play().catch(function () {});
+        }
+        closeVideoSourceModal();
+        showToast('Đang phát video: ' + file.name);
+      }
+
+      function handleEmbedLinkSubmit(event) {
+        event.preventDefault();
+        const input = document.getElementById('embed-url-input');
+        const rawUrl = input ? input.value.trim() : '';
+        if (!rawUrl) {
+          showToast('Vui lòng dán đường dẫn YouTube hoặc Google Drive');
+          return;
+        }
+        VIDEO_CONFIG.type = 'embed';
+        VIDEO_CONFIG.url = rawUrl;
+        setupVideoFromConfig(true);
+        closeVideoSourceModal();
+        showToast('Đã kết nối link video thành công!');
+      }
+
+      function openVideoSourceModal() {
+        const modal = document.getElementById('video-source-modal');
+        if (modal) modal.classList.remove('hidden');
+      }
+
+      function closeVideoSourceModal() {
+        const modal = document.getElementById('video-source-modal');
+        if (modal) modal.classList.add('hidden');
+      }
+
+      function switchWatchServer(btn, mode) {
+        document.querySelectorAll('.watch-server-btn').forEach(function (el) {
+          el.className = 'watch-server-btn px-3.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-300 font-medium transition-colors';
+        });
+        if (btn) {
+          btn.className = 'watch-server-btn px-3.5 py-1.5 rounded-lg bg-rose-600 text-white font-semibold transition-colors';
+        }
+        if (mode === 'embed') {
+          VIDEO_CONFIG.type = 'embed';
+          VIDEO_CONFIG.url = DEFAULT_YOUTUBE_URL;
+          setupVideoFromConfig(true);
+          showToast('Đang phát trên Server #1 (YouTube Full HD)');
+        } else {
+          openVideoSourceModal();
+        }
+      }
+
+      function skipForward10() {
+        const videoEl = document.getElementById('main-video-player');
+        if (videoEl && !videoEl.classList.contains('hidden') && !isNaN(videoEl.duration)) {
+          videoEl.currentTime = Math.min(videoEl.duration, videoEl.currentTime + 10);
+          showToast('Đã tua nhanh +10 giây');
+        } else {
+          showToast('Hãy dùng thanh tua trực tiếp trên trình phát');
+        }
+      }
+
+      function toggleLights() {
+        isLightsOff = !isLightsOff;
+        const backdrop = document.getElementById('lights-off-backdrop');
+        const btn = document.getElementById('btn-lights');
+        if (backdrop) backdrop.classList.toggle('hidden', !isLightsOff);
+        if (btn) {
+          btn.classList.toggle('text-amber-400', isLightsOff);
+          btn.classList.toggle('bg-amber-400/15', isLightsOff);
+        }
+        showToast(isLightsOff ? 'Đã tắt đèn (Nhấn vùng tối để bật lại)' : 'Đã bật đèn');
+      }
+
+      function toggleTheaterMode() {
+        isTheaterMode = !isTheaterMode;
+        const playerCol = document.getElementById('watch-player-col');
+        const sidebar = document.getElementById('watch-sidebar');
+        if (!playerCol || !sidebar) return;
+
+        if (isTheaterMode) {
+          playerCol.className = 'lg:col-span-12 relative z-30';
+          sidebar.className = 'lg:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-5';
+          showToast('Đã bật chế độ mở rộng rạp phim');
+        } else {
+          playerCol.className = 'lg:col-span-8 xl:col-span-9 relative z-30';
+          sidebar.className = 'lg:col-span-4 xl:col-span-3 space-y-5';
+          showToast('Đã về chế độ mặc định');
+        }
+      }
+
+      function navigateTo(view, autoPlay) {
         const searchEl = document.getElementById('view-search');
         const detailEl = document.getElementById('view-detail');
+        const watchEl = document.getElementById('view-watch');
         const switchLabel = document.getElementById('quick-switch-label');
+        const videoEl = document.getElementById('main-video-player');
+        const embedEl = document.getElementById('embed-video-player');
 
-        if (!searchEl || !detailEl) return;
+        if (!searchEl || !detailEl || !watchEl) return;
+
+        if (currentView === 'watch' && view !== 'watch') {
+          if (videoEl) videoEl.pause();
+          if (embedEl) embedEl.src = '';
+          if (isLightsOff) toggleLights();
+        }
 
         currentView = view;
+        searchEl.classList.add('hidden');
+        detailEl.classList.add('hidden');
+        watchEl.classList.add('hidden');
+
         if (view === 'detail') {
-          searchEl.classList.add('hidden');
           detailEl.classList.remove('hidden');
           if (switchLabel) switchLabel.textContent = 'Trang tìm kiếm';
+        } else if (view === 'watch') {
+          watchEl.classList.remove('hidden');
+          if (switchLabel) switchLabel.textContent = 'Chi tiết phim';
+          setupVideoFromConfig(!!autoPlay);
         } else {
-          detailEl.classList.add('hidden');
           searchEl.classList.remove('hidden');
           if (switchLabel) switchLabel.textContent = 'Chi tiết phim';
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      function toggleView() {
-        navigateTo(currentView === 'search' ? 'detail' : 'search');
+      function toggleQuickSwitch() {
+        if (currentView === 'search') {
+          navigateTo('detail');
+        } else if (currentView === 'detail') {
+          navigateTo('search');
+        } else {
+          navigateTo('detail');
+        }
       }
 
-      function handleSearchSubmit(event) {
+      function handleSearch(event) {
         event.preventDefault();
-        const input = document.getElementById('header-search-input');
-        const display = document.getElementById('search-query-display');
+        const input = document.getElementById('nav-search-input');
         const q = (input && input.value.trim()) ? input.value.trim() : 'Romeo And Juliet';
-        if (display) display.textContent = q;
+        const queryText = document.getElementById('search-query-text');
+        if (queryText) queryText.textContent = q;
         navigateTo('search');
-        switchSearchTab('phim');
-        showToast('Hiển thị kết quả cho "' + q + '"');
-      }
-
-      function quickFilter(label) {
-        navigateTo('search');
-        showToast('Đang lọc phim theo: ' + label);
-      }
-
-      function triggerVoiceSearch() {
-        const input = document.getElementById('header-search-input');
-        const display = document.getElementById('search-query-display');
-        if (input) input.value = 'Romeo And Juliet';
-        if (display) display.textContent = 'Romeo And Juliet';
-        navigateTo('search');
-        showToast('Đã nhận diện giọng nói: "Romeo And Juliet"');
-      }
-
-      function toggleMobileMenu() {
-        const menu = document.getElementById('mobile-menu');
-        if (menu) menu.classList.toggle('hidden');
+        showToast('Đang hiển thị kết quả cho "' + q + '"');
       }
 
       function switchSearchTab(tab) {
-        const tabs = ['phim', 'dienvien', 'daodien'];
+        const tabs = ['movies', 'actors', 'directors'];
         tabs.forEach(function (t) {
           const btn = document.getElementById('tab-' + t);
-          const panel = document.getElementById('panel-' + t);
-          if (!btn || !panel) return;
-
-          if (t === tab) {
-            btn.className = 'text-rose-500 border-b-2 border-rose-500 pb-3 -mb-[13px] transition-colors';
-            panel.classList.remove('hidden');
-          } else {
-            btn.className = 'text-zinc-400 hover:text-zinc-200 pb-3 -mb-[13px] border-b-2 border-transparent transition-colors';
-            panel.classList.add('hidden');
+          const panel = document.getElementById('search-panel-' + t);
+          if (btn) {
+            if (t === tab) {
+              btn.className = 'text-rose-500 border-b-2 border-rose-500 pb-3 -mb-[13px] transition-colors';
+            } else {
+              btn.className = 'text-zinc-400 hover:text-white pb-3 -mb-[13px] transition-colors';
+            }
+          }
+          if (panel) {
+            panel.classList.toggle('hidden', t !== tab);
           }
         });
       }
 
-      function toggleFilterBar() {
-        const bar = document.getElementById('filter-bar');
-        if (bar) bar.classList.toggle('hidden');
+      function toggleFilterPanel() {
+        const panel = document.getElementById('filter-panel');
+        if (panel) panel.classList.toggle('hidden');
+      }
+
+      function applyFilter() {
+        toggleFilterPanel();
+        showToast('Đã áp dụng bộ lọc phim!');
       }
 
       function toggleFavorite() {
         isFavorite = !isFavorite;
-        const btn = document.getElementById('btn-favorite');
-        const icon = document.getElementById('icon-favorite');
-        if (btn && icon) {
-          if (isFavorite) {
-            btn.classList.add('text-rose-500', 'border-rose-500/50', 'bg-rose-500/10');
-            icon.setAttribute('fill', 'currentColor');
-            showToast('Đã thêm vào danh sách Yêu thích!');
-          } else {
-            btn.classList.remove('text-rose-500', 'border-rose-500/50', 'bg-rose-500/10');
-            icon.setAttribute('fill', 'none');
-            showToast('Đã xóa khỏi danh sách Yêu thích');
-          }
-        }
+        ['detail-btn-fav', 'watch-btn-fav'].forEach(function (id) {
+          const btn = document.getElementById(id);
+          if (!btn) return;
+          btn.classList.toggle('text-rose-500', isFavorite);
+          const svg = btn.querySelector('svg');
+          if (svg) svg.setAttribute('fill', isFavorite ? 'currentColor' : 'none');
+        });
+        showToast(isFavorite ? 'Đã thêm vào danh sách Yêu thích!' : 'Đã bỏ khỏi Yêu thích');
       }
 
       function shareMovie() {
-        try {
-          const tempInput = document.createElement('input');
-          tempInput.value = window.location.href;
-          document.body.appendChild(tempInput);
-          tempInput.select();
-          document.execCommand('copy');
-          document.body.removeChild(tempInput);
-          showToast('Đã sao chép liên kết phim Romeo And Juliet!');
-        } catch (err) {
-          showToast('Liên kết: to3movies.vn/phim/romeo-and-juliet');
+        if (navigator.clipboard && window.location && window.location.href) {
+          navigator.clipboard.writeText(window.location.href).catch(function () {});
         }
-      }
-
-      function formatTime(sec) {
-        const s = Math.floor(sec);
-        const mins = Math.floor(s / 60);
-        const rem = s % 60;
-        return (mins < 10 ? '0' : '') + mins + ':' + (rem < 10 ? '0' : '') + rem;
-      }
-
-      function openPlayer() {
-        const modal = document.getElementById('player-modal');
-        if (modal) modal.classList.remove('hidden');
-        if (!isPlaying) togglePlayPause();
-      }
-
-      function closePlayer() {
-        const modal = document.getElementById('player-modal');
-        if (modal) modal.classList.add('hidden');
-        if (isPlaying) togglePlayPause();
-      }
-
-      function togglePlayPause() {
-        isPlaying = !isPlaying;
-        const centerIcon = document.getElementById('player-center-icon');
-        const smallIcon = document.getElementById('player-small-icon');
-        const statusText = document.getElementById('player-status-text');
-        const bg = document.getElementById('player-poster-bg');
-
-        const pauseSvg = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
-        const playSvg = '<path d="M8 5v14l11-7z"/>';
-
-        if (isPlaying) {
-          if (centerIcon) centerIcon.innerHTML = pauseSvg;
-          if (smallIcon) smallIcon.innerHTML = pauseSvg;
-          if (statusText) statusText.textContent = 'Đang phát • Romeo And Juliet';
-          if (bg) bg.classList.add('scale-105');
-
-          clearInterval(playerTimer);
-          playerTimer = setInterval(function () {
-            currentSeconds = Math.min(6900, currentSeconds + 1);
-            const seek = document.getElementById('player-seek');
-            const timeEl = document.getElementById('player-current-time');
-            if (seek) seek.value = currentSeconds;
-            if (timeEl) timeEl.textContent = formatTime(currentSeconds);
-          }, 1000);
-        } else {
-          if (centerIcon) centerIcon.innerHTML = playSvg;
-          if (smallIcon) smallIcon.innerHTML = playSvg;
-          if (statusText) statusText.textContent = 'Đã tạm dừng';
-          if (bg) bg.classList.remove('scale-105');
-          clearInterval(playerTimer);
-        }
-      }
-
-      function seekPlayer(val) {
-        currentSeconds = parseInt(val, 10) || 0;
-        const timeEl = document.getElementById('player-current-time');
-        if (timeEl) timeEl.textContent = formatTime(currentSeconds);
-      }
-
-      function selectServer(btn, name) {
-        document.querySelectorAll('.server-btn').forEach(function (el) {
-          el.className = 'server-btn px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-300 font-medium transition-colors';
-        });
-        if (btn) {
-          btn.className = 'server-btn px-3 py-1.5 rounded-lg bg-rose-600 text-white font-semibold transition-colors';
-        }
-        showToast('Đã chuyển sang ' + name);
-      }
-
-      function toggleFullscreen() {
-        const container = document.getElementById('player-container');
-        if (!container) return;
-        try {
-          if (!document.fullscreenElement) {
-            container.requestFullscreen();
-          } else {
-            document.exitFullscreen();
-          }
-        } catch (err) {
-          showToast('Trình duyệt không hỗ trợ toàn màn hình ở chế độ xem trước');
-        }
+        showToast('Đã sao chép liên kết phim Romeo And Juliet!');
       }
 
       function openRatingModal() {
         const modal = document.getElementById('rating-modal');
         if (modal) modal.classList.remove('hidden');
-        setRating(selectedRating);
       }
 
       function closeRatingModal() {
@@ -1144,21 +1287,17 @@
 
       function setRating(stars) {
         selectedRating = stars;
-        const buttons = document.querySelectorAll('#rating-stars .star-btn');
-        buttons.forEach(function (btn, idx) {
-          if (idx < stars) {
-            btn.classList.remove('text-zinc-600');
-            btn.classList.add('text-amber-400');
-          } else {
-            btn.classList.remove('text-amber-400');
-            btn.classList.add('text-zinc-600');
-          }
+        document.querySelectorAll('#rating-stars .star-btn').forEach(function (btn, idx) {
+          btn.className = idx < stars ? 'star-btn text-3xl text-amber-400' : 'star-btn text-3xl text-zinc-600';
         });
       }
 
       function submitRating() {
+        ratingCount += 1;
+        const countEl = document.getElementById('sidebar-rating-count');
+        if (countEl) countEl.textContent = String(ratingCount);
         closeRatingModal();
-        showToast('Cảm ơn bạn đã đánh giá ' + selectedRating + '/5 sao cho Romeo And Juliet!');
+        showToast('Cảm ơn bạn đã đánh giá ' + selectedRating + ' sao cho Romeo And Juliet!');
       }
 
       function openMemberModal() {
@@ -1174,7 +1313,7 @@
       function handleMemberSubmit(event) {
         event.preventDefault();
         closeMemberModal();
-        showToast('Chào mừng bạn đến với To3Movies!');
+        showToast('Đăng nhập thành công! Chào mừng đến với To3Movies.');
       }
 
       function openImageModal() {
@@ -1191,88 +1330,65 @@
         if (horizontalSrc) {
           const outsideImg = document.getElementById('outside-cover-img');
           const backdropImg = document.getElementById('detail-backdrop-img');
-          const playerBg = document.getElementById('player-poster-bg');
+          const mainVideo = document.getElementById('main-video-player');
           if (outsideImg) outsideImg.src = horizontalSrc;
           if (backdropImg) backdropImg.src = horizontalSrc;
-          if (playerBg) playerBg.src = horizontalSrc;
+          if (mainVideo) mainVideo.setAttribute('poster', horizontalSrc);
         }
         if (verticalSrc) {
           const posterImg = document.getElementById('detail-poster-img');
+          const watchPoster = document.getElementById('watch-sidebar-poster');
           if (posterImg) posterImg.src = verticalSrc;
+          if (watchPoster) watchPoster.src = verticalSrc;
         }
       }
 
       function handleImageUpload(event, type) {
         const file = event.target.files && event.target.files[0];
         if (!file) return;
-
         const reader = new FileReader();
         reader.onload = function (e) {
           const dataUrl = e.target.result;
+          try {
+            localStorage.setItem(type === 'horizontal' ? 'to3_img_h' : 'to3_img_v', dataUrl);
+          } catch (err) {}
           if (type === 'horizontal') {
             applyCustomImages(dataUrl, null);
-            try { localStorage.setItem('to3movies_img_horizontal', dataUrl); } catch (err) {}
-            showToast('Đã ghép ảnh ngang vào khung ngoài & Backdrop!');
+            showToast('Đã cập nhật ảnh bìa ngang & Backdrop!');
           } else {
             applyCustomImages(null, dataUrl);
-            try { localStorage.setItem('to3movies_img_vertical', dataUrl); } catch (err) {}
-            showToast('Đã ghép ảnh dọc vào khung Poster!');
+            showToast('Đã cập nhật ảnh poster dọc!');
           }
         };
         reader.readAsDataURL(file);
       }
 
-      function resetCustomImages() {
-        try {
-          localStorage.removeItem('to3movies_img_horizontal');
-          localStorage.removeItem('to3movies_img_vertical');
-        } catch (err) {}
-        applyCustomImages('bia-ngang.png', 'poster-doc.png');
-        showToast('Đã khôi phục ảnh mặc định (bia-ngang.png & poster-doc.png)');
-      }
-
       function loadSavedImages() {
         try {
-          const savedH = localStorage.getItem('to3movies_img_horizontal');
-          const savedV = localStorage.getItem('to3movies_img_vertical');
-          if (savedH || savedV) {
-            applyCustomImages(savedH, savedV);
-          }
+          const h = localStorage.getItem('to3_img_h');
+          const v = localStorage.getItem('to3_img_v');
+          applyCustomImages(h, v);
         } catch (err) {}
       }
 
-      function showToast(message) {
-        const toast = document.getElementById('toast');
-        const msgEl = document.getElementById('toast-message');
-        if (!toast || !msgEl) return;
-
-        msgEl.textContent = message;
-        toast.classList.remove('opacity-0', 'translate-y-3');
-        toast.classList.add('opacity-100', 'translate-y-0');
-
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          toast.classList.add('opacity-0', 'translate-y-3');
-          toast.classList.remove('opacity-100', 'translate-y-0');
-        }, 2800);
+      function resetCustomImages() {
+        try {
+          localStorage.removeItem('to3_img_h');
+          localStorage.removeItem('to3_img_v');
+        } catch (err) {}
+        applyCustomImages('bia-ngang.png', 'poster-doc.png');
+        showToast('Đã khôi phục đường dẫn ảnh mặc định!');
       }
 
+      // Gắn toàn bộ hàm vào window để onclick hoạt động ổn định
       window.navigateTo = navigateTo;
-      window.toggleView = toggleView;
-      window.handleSearchSubmit = handleSearchSubmit;
-      window.quickFilter = quickFilter;
-      window.triggerVoiceSearch = triggerVoiceSearch;
-      window.toggleMobileMenu = toggleMobileMenu;
+      window.toggleQuickSwitch = toggleQuickSwitch;
+      window.handleSearch = handleSearch;
       window.switchSearchTab = switchSearchTab;
-      window.toggleFilterBar = toggleFilterBar;
+      window.toggleFilterPanel = toggleFilterPanel;
+      window.applyFilter = applyFilter;
       window.toggleFavorite = toggleFavorite;
       window.shareMovie = shareMovie;
-      window.openPlayer = openPlayer;
-      window.closePlayer = closePlayer;
-      window.togglePlayPause = togglePlayPause;
-      window.seekPlayer = seekPlayer;
-      window.selectServer = selectServer;
-      window.toggleFullscreen = toggleFullscreen;
       window.openRatingModal = openRatingModal;
       window.closeRatingModal = closeRatingModal;
       window.setRating = setRating;
@@ -1285,9 +1401,20 @@
       window.handleImageUpload = handleImageUpload;
       window.resetCustomImages = resetCustomImages;
       window.showToast = showToast;
+      window.handleVideoError = handleVideoError;
+      window.handleLocalVideoSelect = handleLocalVideoSelect;
+      window.handleEmbedLinkSubmit = handleEmbedLinkSubmit;
+      window.openVideoSourceModal = openVideoSourceModal;
+      window.closeVideoSourceModal = closeVideoSourceModal;
+      window.switchWatchServer = switchWatchServer;
+      window.skipForward10 = skipForward10;
+      window.toggleLights = toggleLights;
+      window.toggleTheaterMode = toggleTheaterMode;
 
       function initApp() {
+        attachImageFallbacks();
         renderPeopleCards();
+        renderRecommendedMovies();
         loadSavedImages();
       }
 
